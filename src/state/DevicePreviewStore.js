@@ -106,7 +106,19 @@ export class DevicePreviewStore {
 
     // Load data from storage
     let data = null;
+    let initialUrl = null;
+
+    // Check for URL query parameter (from extension)
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const urlParam = params.get('url');
+      if (urlParam) {
+        initialUrl = decodeURIComponent(urlParam);
+      }
+    }
+
     try {
+
       if (this.storage) {
         const loaded = await this.storage.load();
         if (loaded) {
@@ -122,8 +134,13 @@ export class DevicePreviewStore {
       data = new DevicePreviewData({
         locale: defaultLocale,
         customDevice: this._defaultCustomDevice,
+        url: initialUrl || '',
       });
+    } else if (initialUrl) {
+      // Override stored URL with the one from the extension event
+      data = data.copyWith({ url: initialUrl });
     }
+
 
     // Ensure custom device is set
     if (!data.customDevice) {
