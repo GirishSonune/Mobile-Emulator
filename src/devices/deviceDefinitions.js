@@ -1,87 +1,29 @@
 export const devices = {
-    // IOS Devices
-    'iphone-14-pro-max': {
-        name: 'iPhone 14 Pro Max',
-        width: 430,
-        height: 932,
-        pixelRatio: 3.0,
-        type: 'ios',
-        frameClass: 'rounded-[55px] bg-[#1a1a1a] border-[8px] border-[#2e2e2e] shadow-2xl ring-1 ring-white/10',
-        screenClass: 'rounded-[48px]',
-        notch: { width: 126, height: 37, radius: '18px' }, // Dynamic Island approximation
-    },
-    'iphone-14-pro': {
-        name: 'iPhone 14 Pro',
-        width: 393,
-        height: 852,
-        pixelRatio: 3.0,
-        type: 'ios',
-        frameClass: 'rounded-[55px] bg-[#1a1a1a] border-[8px] border-[#2e2e2e] shadow-2xl ring-1 ring-white/10',
-        screenClass: 'rounded-[48px]',
-        notch: { width: 126, height: 37, radius: '18px' },
-    },
-    'iphone-13-pro-max': {
-        name: 'iPhone 13 Pro Max',
-        width: 428,
-        height: 926,
-        pixelRatio: 3.0,
-        type: 'ios',
-        frameClass: 'rounded-[50px] bg-[#0d0d0d] border-[7px] border-[#333] shadow-xl',
-        screenClass: 'rounded-[44px]',
-        notch: { width: 160, height: 34, radius: '14px' },
-    },
-    'iphone-13': {
-        name: 'iPhone 13',
-        width: 390,
-        height: 844,
-        pixelRatio: 3.0,
-        type: 'ios',
-        frameClass: 'rounded-[48px] bg-[#1c1c1e] border-[7px] border-[#3a3a3c] shadow-xl',
-        screenClass: 'rounded-[40px]',
-        notch: { width: 160, height: 34, radius: '14px' },
-    },
+    // Library Supported Devices
     'iphone-x': {
         name: 'iPhone X',
         width: 375,
         height: 812,
         pixelRatio: 3.0,
         type: 'ios',
-        frameClass: 'rounded-[50px] bg-black border-[6px] border-[#444] shadow-xl',
-        screenClass: 'rounded-[44px]',
-        notch: { width: 210, height: 30, radius: '20px' },
     },
-    'iphone-se': {
-        name: 'iPhone SE (2020)',
+    'iphone-8': {
+        name: 'iPhone 8',
         width: 375,
         height: 667,
         pixelRatio: 2.0,
         type: 'ios',
-        frameClass: 'rounded-[36px] bg-white border-[8px] border-gray-300 shadow-lg',
-        screenClass: 'rounded-none border-y-[60px] border-white',
-        // Classic bezel style simulated via screenClass border or extra content could be better, 
-        // but simple border-y works for a rough approximation or we can rely on standard frame.
     },
-    'ipad-pro-12-9': {
-        name: 'iPad Pro 12.9"',
-        width: 1024,
-        height: 1366,
-        pixelRatio: 2.0,
-        type: 'tablet',
-        frameClass: 'rounded-[32px] bg-[#222] border-[12px] border-[#333] shadow-2xl',
-        screenClass: 'rounded-[20px]',
-    },
-    'ipad-air': {
-        name: 'iPad Air',
-        width: 820,
-        height: 1180,
-        pixelRatio: 2.0,
-        type: 'tablet',
-        frameClass: 'rounded-[28px] bg-[#333] border-[10px] border-[#444] shadow-xl',
-        screenClass: 'rounded-[18px]',
+    'galaxy-note-8': {
+        name: 'Samsung Galaxy Note 8',
+        width: 412, // Adjusted for library frame
+        height: 846,
+        pixelRatio: 3.5,
+        type: 'android',
     },
 
-    // Android Devices
-    'pixel-7-pro': {
+    // Custom CSS Supported Devices (Hybrid)
+    'pixel-7': {
         name: 'Pixel 7 Pro',
         width: 412,
         height: 892,
@@ -91,55 +33,18 @@ export const devices = {
         screenClass: 'rounded-[24px]',
         punchHole: { size: 14, x: 206, y: 24 }, // Center punch hole
     },
-    'pixel-6': {
-        name: 'Pixel 6',
-        width: 412,
-        height: 915,
-        pixelRatio: 2.6,
-        type: 'android',
-        frameClass: 'rounded-[24px] bg-[#1f1f1f] border-[6px] border-[#333] shadow-lg',
-        screenClass: 'rounded-[18px]',
-        punchHole: { size: 16, x: 206, y: 30 },
+    'ipad-mini': {
+        name: 'iPad Mini',
+        width: 768,
+        height: 1024,
+        pixelRatio: 2.0,
+        type: 'tablet',
     },
-    'samsung-galaxy-s22-ultra': {
-        name: 'Samsung Galaxy S22 Ultra',
-        width: 385,
-        height: 824, // Viewport approx
-        pixelRatio: 4.0,
-        type: 'android',
-        frameClass: 'rounded-[16px] bg-[#111] border-[3px] border-[#444] shadow-xl', // More square corners
-        screenClass: 'rounded-[12px]',
-        punchHole: { size: 12, x: 192, y: 20 },
-    },
-    'samsung-galaxy-s20': {
-        name: 'Samsung Galaxy S20',
-        width: 360,
+    'macbook-pro': {
+        name: 'MacBook Pro',
+        width: 1280, // Approximate for library frame
         height: 800,
-        pixelRatio: 4.0,
-        type: 'android',
-        frameClass: 'rounded-[32px] bg-black border-[4px] border-[#333] shadow-md',
-        screenClass: 'rounded-[28px]',
-        punchHole: { size: 10, x: 180, y: 15 },
-    },
-
-    // Desktop
-    'macbook-pro-16': {
-        name: 'MacBook Pro 16"',
-        width: 1728,
-        height: 1117,
         pixelRatio: 2.0,
         type: 'desktop',
-        frameClass: 'rounded-t-2xl bg-[#0f0f0f] border-[16px] border-[#222] shadow-2xl border-b-0',
-        screenClass: 'bg-black rounded-t-lg',
-        notch: { width: 200, height: 30, radius: '0px 0px 8px 8px' }, // Rough notch
     },
-    'macbook-air': {
-        name: 'MacBook Air',
-        width: 1280,
-        height: 832,
-        pixelRatio: 2.0,
-        type: 'desktop',
-        frameClass: 'rounded-t-xl bg-[#222] border-[12px] border-[#333] shadow-2xl border-b-0',
-        screenClass: 'bg-black rounded-t-lg',
-    }
 };

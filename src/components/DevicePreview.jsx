@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 import DeviceFrame from './DeviceFrame';
-import { devices } from '../devices/deviceDefinitions';
 import Toolbar from './Toolbar';
 import { ToolPanel } from './ToolPanel/ToolPanel';
 import {
@@ -9,6 +8,7 @@ import {
 import {
   useDevicePreview,
   useDevicePreviewData,
+  useDevicePreviewDevices,
 } from '../context/DevicePreviewHooks';
 import { LocalStorageDevicePreviewStorage } from '../storage/DevicePreviewStorage';
 import { defaultAvailableLocales } from '../locales/defaultLocales';
@@ -20,6 +20,7 @@ function DevicePreviewContent() {
   const previewContainerRef = useRef(null);
   const { store } = useDevicePreview();
   const data = useDevicePreviewData();
+  const availableDevices = useDevicePreviewDevices();
 
   if (!data) {
     return (
@@ -99,7 +100,7 @@ function DevicePreviewContent() {
       {data.isToolbarVisible && <Toolbar />}
 
       {/* Tool Panel with Modular Sections */}
-      <ToolPanel store={store} devices={Object.values(devices)} locales={defaultAvailableLocales} />
+      <ToolPanel store={store} devices={availableDevices} locales={defaultAvailableLocales} />
     </div>
   );
 }

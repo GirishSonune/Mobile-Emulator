@@ -70,7 +70,7 @@ export class DevicePreviewData {
     settings = null,
     customDevice = null,
     scale = 1.0,
-    url = 'https://flutter.dev',
+    url = '',
     showGrid = false,
   } = {}) {
     this.isToolbarVisible = isToolbarVisible;
